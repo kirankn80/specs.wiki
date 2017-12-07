@@ -28,5 +28,15 @@ Support and handle EVPN type 5 messages in contrail. Traditionally, contrail con
 
 ## Agent
 
+1) It is assumed that the VNI cannot be changed when a Logical Router is configured
+2) Create a L3VRF which has links to the child VN's VRFs' when a Logical router is created
+3) Any route add/delete to the child VN's result in the route being propagated to the L3VRF
+4) One way to achieve this is by having a default route pointing to the L3VRF
+5) This L3VRF is internal to the system 
+6) We have 2 choices for sending IP prefixes in EVPN routes to the control node
+6.1) Agent copies the routes in inet.0 and inet6.0 tables to the evpn.0 table of the VN. Control node would just import these routes and encodes it in the BGP message and send it out.
+6.2) Agent does not copy routes in evpn.0 table. Here control node has to copy these in evpn.0 table and advertise it everywhere (including the agent)
 
+## vRouter
 
+1) When a remote VxLAN packet comes in the tunnel to the vRouter, it has to re-write the inner Dest MAC as the proper VM's MAC and then forward to the VM. This is needed since the remote side does not know the VM's MAC address since only the IP address is advertised. It would only know the vhost0 MAC address
