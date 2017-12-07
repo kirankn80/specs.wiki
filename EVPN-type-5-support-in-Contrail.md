@@ -34,8 +34,8 @@ Support and handle EVPN type 5 messages in contrail. Traditionally, contrail con
 4) One way to achieve this is by having a default route pointing to the L3VRF
 5) This L3VRF is internal to the system 
 6) We have 2 choices for sending IP prefixes in EVPN routes to the control node
-6.1) Agent copies the routes in inet.0 and inet6.0 tables to the evpn.0 table of the VN. Control node would just import these routes and encodes it in the BGP message and send it out.
-6.2) Agent does not copy routes in evpn.0 table. Here control node has to copy these in evpn.0 table and advertise it everywhere (including the agent)
+*  Agent copies the routes in inet.0 and inet6.0 tables to the evpn.0 table of the VN. Control node would just import these routes and encodes it in the BGP message and send it out.
+* Agent does not copy routes in evpn.0 table. Here control node has to copy these in evpn.0 table and advertise it everywhere (including the agent)
 
 ## vRouter
 
