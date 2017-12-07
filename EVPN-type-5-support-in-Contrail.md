@@ -40,3 +40,13 @@ Support and handle EVPN type 5 messages in contrail. Traditionally, contrail con
 ## vRouter
 
 1) When a remote VxLAN packet comes in the tunnel to the vRouter, it has to re-write the inner Dest MAC as the proper VM's MAC and then forward to the VM. This is needed since the remote side does not know the VM's MAC address since only the IP address is advertised. It would only know the vhost0 MAC address
+
+# Proposed solution
+
+# API schema changes
+
+# User workflow impact
+
+# UI changes
+
+# Testing
