@@ -125,6 +125,15 @@ This generally involves the following:
 2) Populate the contrail-vrouter-dpdk.ini with the proper bond info (if any)
 3) Use supervisord to start the vrouter using the configuration present in contrail-vrouter-dpdk.ini
 
+# Ports opened by the application
+<pre>
+root@cs-scale-07:~# netstat -anp | grep contrail | grep "\<LISTEN\>"
+tcp        0      0 0.0.0.0:20914           0.0.0.0:*               LISTEN      10361/contrail-vrou
+tcp        0      0 0.0.0.0:8085            0.0.0.0:*               LISTEN      10453/contrail-vrou
+tcp        0      0 0.0.0.0:8097            0.0.0.0:*               LISTEN      10453/contrail-vrou
+tcp        0      0 0.0.0.0:9091            0.0.0.0:*               LISTEN      10453/contrail-vrou
+</pre>
+
 # DPDK Containerization steps (Work in progress)
 <pre>
 On host:
