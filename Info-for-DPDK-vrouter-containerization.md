@@ -125,7 +125,7 @@ This generally involves the following:
 2) Populate the contrail-vrouter-dpdk.ini with the proper bond info (if any)
 3) Use supervisord to start the vrouter using the configuration present in contrail-vrouter-dpdk.ini
 
-# DPDK Containerization (Work in progress)
+# DPDK Containerization steps (Work in progress)
 <pre>
 On host:
 1.edit /etc/sysctl.conf and add below paramteres
